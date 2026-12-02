@@ -479,17 +479,30 @@ footer.band { padding-block: 1.5rem; font-size: 0.8rem; color: var(--muted); }
     </div>
   </section>
 
+  <section class="band" id="projects">
+    <div class="inner">
+      <div class="sec-head"><h2>Side projects</h2><p class="sec-note">Built on my own time · code is private</p></div>
+      <div class="cards">
+        <article class="card"><div class="figure">27<small>PRs merged</small></div><h3>devflow: issue-to-PR pipeline for Claude Code</h3><p>A Claude Code plugin I built and use on all my projects. An Opus "PM" turns one GitHub issue into one pull request, hands the work to Haiku and Sonnet sub-agents, and runs it through fixed gates: plan critique, a test audit that proves new tests fail without the change, code review and docs. Small jobs merge behind a deterministic merge guard. Larger ones stop for my approval.</p><div class="tags"><span>Personal</span><span>Claude Code plugin</span><span>Bash</span><span>Python</span><span>GitHub Actions</span></div></article>
+        <article class="card"><div class="figure">14<small>sound levels</small></div><h3>peRfectpRactice-R</h3><p>A speech therapy app that helps children practice R sounds with minimal pairs: hear a word, touch the matching picture, earn trophies and track progress. I migrated it from Unity to Flutter, with CI for Android and iOS builds, signing checks and smoke tests.</p><div class="tags"><span>Commercial · unreleased</span><span>Flutter</span><span>Dart</span><span>iOS / Android</span><span>GitHub Actions</span></div></article>
+        <article class="card"><div class="figure">0<small>microphones</small></div><h3>Pairs Pack</h3><p>A focused listening app spun off from peRfectpRactice-R. The app plays a word and the child touches the picture they heard. It plays audio only and never uses the microphone.</p><div class="tags"><span>Commercial · unreleased</span><span>Flutter</span><span>Dart</span></div></article>
+        <article class="card"><div class="figure">v0.4<small>beta</small></div><h3>SwapSet</h3><p>A workout tracker for A/B-week plans and progressive overload, with flexible plans, pick-one-of-N exercise slots and a rest timer. It runs on SQLite (Drift) with idempotent SQL migrations, and a test checks every schema change. Beta builds install beside the release app.</p><div class="tags"><span>Personal</span><span>Flutter</span><span>Drift / SQLite</span><span>Riverpod</span><span>CI</span></div></article>
+        <article class="card"><div class="figure">1<small>Claude call a day</small></div><h3>Email assistant</h3><p>Daily Gmail triage. Local rules run first, then a single batched Claude prompt classifies the rest from their snippets. It archives, labels or trashes, then emails me a summary. Runs as a Vercel cron job with Neon Postgres, encrypted OAuth tokens and a CLI for rules and dry runs.</p><div class="tags"><span>Personal · prototype</span><span>TypeScript</span><span>Claude API</span><span>Gmail API</span><span>Vitest</span></div></article>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="stack">
     <div class="inner">
       <div class="sec-head"><h2>Stack</h2></div>
       <div class="stack">
-        <div><h3>Languages</h3><p>C#, VB.NET, C++, Python, TypeScript, SQL (Oracle, T-SQL), PowerShell 5.1 / 7, Bash, XML, YAML</p></div>
+        <div><h3>Languages</h3><p>C#, VB.NET, C++, Python, TypeScript, Dart, SQL (Oracle, T-SQL), PowerShell 5.1 / 7, Bash, XML, YAML</p></div>
         <div><h3>DevOps</h3><p>Jenkins, Azure DevOps Pipelines, DevTest Labs, ARM templates, Docker, WiX, code signing, Git</p></div>
-        <div><h3>Platform</h3><p>.NET Framework 4.8, WPF, WCF, Angular, IIS, MSBuild · Windows Server, Linux (RHEL, Ubuntu, WSL)</p></div>
+        <div><h3>Platform</h3><p>.NET Framework 4.8, WPF, WCF, Angular, Flutter, IIS, MSBuild · Windows Server, Linux (RHEL, Ubuntu, WSL)</p></div>
         <div><h3>Data</h3><p>Oracle 19c, SQL Server, OData 4.0 / REST</p></div>
         <div><h3>Testing</h3><p>TDD, MSTest, VSTest, NUnit, xUnit, JustMock, Ranorex, Python test suites, integration-test design</p></div>
         <div><h3>Security</h3><p>CompTIA Security+, DoD STIG hardening, Snyk and Coverity remediation · previously held Top Secret clearance</p></div>
-        <div><h3>AI tooling</h3><p>Claude Code skills and sub-agents, GitHub Copilot custom agents</p></div>
+        <div><h3>AI tooling</h3><p>Claude Code plugins, skills and sub-agents, Claude API, GitHub Copilot custom agents</p></div>
       </div>
     </div>
   </section>
