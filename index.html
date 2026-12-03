@@ -183,10 +183,6 @@ h2 {
 .rc li { font-size: 0.96rem; }
 .rc li::marker { color: var(--hivis); }
 .rc li b { font-weight: 700; }
-.rc details { margin-top: 0.9rem; }
-.rc summary { cursor: pointer; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--ok); }
-.rc details ul { margin-top: 0.6rem; }
-.rc .y { font-family: var(--font-mono); font-size: 0.68rem; color: var(--wait); margin-right: 0.4rem; }
 .next .rc { border-style: dashed; border-color: var(--wait); }
 .detail { border-top: 1px solid var(--rule); }
 .detail .rc { border: 0; border-radius: 0; background: transparent; padding: 1.4rem 1.25rem 1.6rem; }
@@ -506,47 +502,13 @@ footer.band { padding-block: 1.5rem; font-size: 0.8rem; color: var(--muted); }
   var ROLES = [
     { id: 'raytheon', org: 'Raytheon IIS', role: 'Software Engineer I', start: [2017, 12], end: [2019, 5],
       dates: 'Dec 2017 – May 2019', note: 'Secret clearance · Scrum Master',
-      metrics: [['130+', 'field locations'], ['~40 h', 'manual testing replaced']],
-      groups: [
-        ['Product', [
-          ['C# / .NET WPF ammunition inspection tool for DoD QASAS inspectors at 130+ locations under 29 commands, replacing paper workflows'],
-          ['MVVM messenger architecture; SQLite schema for offline tablet use at remote sites']]],
-        ['Pipelines & testing', [
-          ['Jenkins CI with Ranorex UI tests, Coverity and Subversion: ~40 hours of manual release testing down to targeted smoke tests']]]
-      ] },
+      metrics: [['130+', 'field locations'], ['~40 h', 'manual testing replaced']] },
     { id: 'rtx', org: 'RTX RI&S', role: 'Cybersecurity Engineer II', start: [2019, 5], end: [2021, 8],
       dates: 'May 2019 – Aug 2021', note: 'Top Secret clearance',
-      metrics: [['20', 'classified-lab systems'], ['20 h', 'saved per STIG cycle']],
-      groups: [
-        ['Security & compliance', [
-          ['DoD STIG compliance across 20 classified-lab systems with Group Policy and Registry hardening'],
-          ['Automated STIG remediation in PowerShell; hands-on RHEL administration']]],
-        ['Vulnerability management', [
-          ['Ran the vulnerability backlog in Azure DevOps from triage through closure']]],
-        ['Certification', [['CompTIA Security+', '2020']]]
-      ] },
+      metrics: [['20', 'classified-lab systems'], ['20 h', 'saved per STIG cycle']] },
     { id: 'octave', org: 'Octave', orgNote: 'formerly Hexagon', role: 'Software Developer', start: [2021, 8], end: [2026, 12],
       dates: 'Aug 2021 – Dec 2026', note: 'SmartPlant Construction · VB.NET / WPF / WCF · Oracle + SQL Server · Scrum Master for a team of 7',
-      metrics: [['95%', 'unit test coverage'], ['48', 'solutions audited'], ['18', 'AI agents']],
-      groups: [
-        ['Product development', [
-          ['TypeScript / Angular MVP for v2 of the flagship app at 95% unit test coverage', '2021–23'],
-          ['Constraint Priority feature with data migration', '2024'],
-          ['.NET Framework, Telerik and 3D-viewer upgrades; fixed the regressions', '2025'],
-          ['Locale-proof materials data across Oracle and SQL Server', '2026']]],
-        ['Pipelines & releases', [
-          ['Build configuration audit across 48 solutions', '2025'],
-          ['Owned nightly, update and hotfix pipeline health', '2025–26'],
-          ['Classic release pipelines to YAML through an Azure DevOps tenant migration', '2026'],
-          ['Installer rebrand and code-signing migration with a blocking Python test gate', '2026']]],
-        ['Test infrastructure', [
-          ['Docker for dev and QA environments', '2021–23'],
-          ['Stabilized the integration suite and removed error masking', '2025'],
-          ['DevTest Labs platform: bake, validate and promote VM images; on-demand dev VMs', '2026']]],
-        ['AI tooling', [
-          ['The repo’s first GitHub Copilot custom agents, grown to 18', '2026'],
-          ['Riskiest agents rebuilt as Claude Code skills with test suites', '2026']]]
-      ] }
+      metrics: [['95%', 'unit test coverage'], ['48', 'solutions audited'], ['18', 'AI agents']] }
   ];
 
   var CARDS = [
@@ -571,6 +533,15 @@ footer.band { padding-block: 1.5rem; font-size: 0.8rem; color: var(--muted); }
     { cat: ['testing'], fig: 'Env', figNote: 'overrides', title: 'Integration test roadmap',
       body: 'Data-isolation and database-bake designs, plus a settings loader with environment overrides so tests behave the same locally and in CI.',
       tags: ['MSTest', 'VSTest', 'Test design'] },
+    { cat: ['product'], fig: '130+', figNote: 'DoD locations', title: 'Ammunition inspection tool for DoD inspectors',
+      body: 'A C# / .NET WPF app that replaced paper inspections for QASAS personnel under 29 commands, with an MVVM messenger architecture and a SQLite schema so tablets work offline at remote sites.',
+      tags: ['C#', 'WPF', 'SQLite', 'MVVM'] },
+    { cat: ['product', 'testing'], fig: '95%', figNote: 'unit test coverage', title: 'Angular MVP for the flagship app’s v2',
+      body: 'Architected a TypeScript / Angular MVP for the next version of an enterprise construction platform, held it at 95% unit test coverage, and set a team rule that every fix and feature ships with tests.',
+      tags: ['TypeScript', 'Angular', 'Unit testing'] },
+    { cat: ['product'], fig: '3', figNote: 'major upgrades', title: 'Framework and component upgrades',
+      body: 'Led the .NET Framework, Telerik UI-library and 3D-viewer upgrades across the product’s codebases, then tracked down and fixed the regressions they introduced.',
+      tags: ['.NET Framework', 'Telerik', 'WPF'] },
     { cat: ['product'], fig: '2', figNote: 'databases', title: 'Locale-proof materials data',
       body: 'Filters were comparing dates and quantities as text. Fixed storage, built one SQL expression helper for Oracle and SQL Server, and planned the migration.',
       tags: ['VB.NET', 'Oracle', 'SQL Server', 'OData'] }
@@ -602,8 +573,8 @@ footer.band { padding-block: 1.5rem; font-size: 0.8rem; color: var(--muted); }
   function m(ym) { return ym[0] * 12 + ym[1] - 1; }
   var bar = document.getElementById('tl-bar');
   var axis = document.getElementById('axis');
-  var detail = document.getElementById('detail');
-  var selected = 'octave';
+  var roleCard = document.getElementById('detail');
+  var selectedRole = 'octave';
 
   ROLES.forEach(function (r) {
     var b = document.createElement('button');
@@ -613,13 +584,13 @@ footer.band { padding-block: 1.5rem; font-size: 0.8rem; color: var(--muted); }
     var yrs = months >= 12 ? (Math.round(months / 6) / 2) + ' yrs' : months + ' mo';
     b.innerHTML = '<span class="o">' + r.org + '</span><span class="r">' + r.role + '</span><span class="d">' + r.dates.replace(/ \d{4}/g, function (y) { return ' ’' + y.slice(3); })+ '</span>';
     b.title = r.org + ', ' + r.dates + ' (' + yrs + ')';
-    b.addEventListener('click', function () { select(r.id); });
+    b.addEventListener('click', function () { selectRole(r.id); });
     bar.appendChild(b);
   });
   var nb = document.createElement('button');
   nb.type = 'button'; nb.className = 'seg next'; nb.dataset.id = 'next';
   nb.innerHTML = '<span class="o">Next</span><span class="r">now</span>';
-  nb.addEventListener('click', function () { select('next'); });
+  nb.addEventListener('click', function () { selectRole('next'); });
   bar.appendChild(nb);
 
   for (var y = 2018; y <= 2026; y++) {
@@ -631,10 +602,12 @@ footer.band { padding-block: 1.5rem; font-size: 0.8rem; color: var(--muted); }
 
   var SUMMARY = {
     octave: [
-      '<b>Product:</b> features, framework upgrades and data fixes on an enterprise VB.NET / WPF platform; Angular MVP for v2 at 95% coverage',
-      '<b>Pipelines:</b> owned release pipeline health; moved classic releases to YAML through a tenant migration; installer test gate',
-      '<b>Test infrastructure:</b> DevTest Labs platform that bakes, validates and promotes VM images; Docker dev and QA environments',
-      '<b>AI tooling:</b> 18 role-specific coding agents, the riskiest rebuilt as tested Claude Code skills'],
+      'Built a DevTest Labs platform that bakes, validates and promotes VM base images, plus on-demand dev VMs, replacing hand-built test environments',
+      'Moved classic release pipelines to YAML through an Azure DevOps tenant migration, and owned nightly, update and hotfix pipeline health',
+      'Introduced AI coding agents to the team: 18 role-specific agents that follow the codebase’s rules, the riskiest rebuilt as Claude Code skills with test suites',
+      'Led .NET Framework, Telerik and 3D-viewer upgrades across the product’s codebases and fixed the regressions they caused',
+      'Architected a TypeScript / Angular MVP for v2 of the flagship app at 95% unit test coverage',
+      'Rebranded the installer and migrated code signing, with a Python test suite as a blocking CI gate'],
     rtx: [
       'DoD STIG compliance across 20 systems in a classified lab',
       'Quarterly security patches for the RHEL systems supporting the Patriot program',
@@ -645,11 +618,11 @@ footer.band { padding-block: 1.5rem; font-size: 0.8rem; color: var(--muted); }
       'MVVM architecture and an offline SQLite schema for tablets at remote sites',
       'Jenkins CI with Ranorex and Coverity, replacing ~40 hours of manual release testing']
   };
-  function select(id) {
-    selected = id;
+  function selectRole(id) {
+    selectedRole = id;
     bar.querySelectorAll('.seg').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.id === id)); });
     if (id === 'next') {
-      detail.innerHTML = '<div class="rc"><div class="rc-head"><h3>What’s next</h3><span class="role">Open to work</span></div>' +
+      roleCard.innerHTML = '<div class="rc"><div class="rc-head"><h3>What’s next</h3><span class="role">Open to work</span></div>' +
         '<p style="margin:0.6rem 0 0">A software engineering role in Huntsville: defense programs, DevOps or developer tooling. Email and résumé are at the bottom of the page.</p></div>';
       return;
     }
@@ -658,17 +631,9 @@ footer.band { padding-block: 1.5rem; font-size: 0.8rem; color: var(--muted); }
       '<p class="sub">' + r.dates + ' · ' + r.note + '</p><div class="metrics">';
     r.metrics.forEach(function (x) { html += '<div class="metric"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; });
     html += '</div><ul>' + SUMMARY[r.id].map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>';
-    if (r.id === 'octave') {
-      html += '<details><summary>Year by year</summary><ul>';
-      var all = [];
-      r.groups.forEach(function (g) { g[1].forEach(function (it) { if (it[1]) all.push(it); }); });
-      all.sort(function (a, b) { return a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0; });
-      all.forEach(function (it) { html += '<li><span class="y">' + it[1] + '</span>' + it[0] + '</li>'; });
-      html += '</ul></details>';
-    }
-    detail.innerHTML = html + '</div>';
+    roleCard.innerHTML = html + '</div>';
   }
-  select(selected);
+  selectRole(selectedRole);
 
   /* ---------- Cards ---------- */
   var cardsEl = document.getElementById('cards');
