@@ -364,6 +364,7 @@ footer.band { padding-block: 1.5rem; font-size: 0.8rem; color: var(--muted); }
           <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI</button>
           <button class="chip" type="button" data-filter="testing" aria-pressed="false">Testing</button>
           <button class="chip" type="button" data-filter="product" aria-pressed="false">Product</button>
+          <button class="chip" type="button" data-filter="security" aria-pressed="false">Security</button>
           <button class="chip" type="button" id="role-chip" aria-pressed="true" hidden></button>
         </div>
       </div>
@@ -565,6 +566,12 @@ footer.band { padding-block: 1.5rem; font-size: 0.8rem; color: var(--muted); }
     { role: 'octave', cat: ['testing'], fig: 'Env', figNote: 'overrides', title: 'Integration test roadmap',
       body: 'Data-isolation and database-bake designs, plus a settings loader with environment overrides so tests behave the same locally and in CI.',
       tags: ['MSTest', 'VSTest', 'Test design'] },
+    { role: 'rtx', cat: ['security'], fig: '20', figNote: 'classified-lab systems', title: 'STIG compliance in a classified lab',
+      body: 'Achieved and maintained DoD STIG compliance across 20 systems with Group Policy and Registry hardening, and automated the remediation in PowerShell, cutting 20 hours from each cycle.',
+      tags: ['DoD STIGs', 'PowerShell', 'Group Policy'] },
+    { role: 'rtx', cat: ['security'], fig: '4×', figNote: 'patch cycles a year', title: 'RHEL patching for the Patriot program',
+      body: 'Applied quarterly security patches to the RHEL systems supporting the Patriot program, and ran the vulnerability backlog in Azure DevOps from triage through remediation and closure.',
+      tags: ['RHEL', 'Linux', 'Azure DevOps'] },
     { role: 'raytheon', cat: ['product'], fig: '130+', figNote: 'DoD locations', title: 'Ammunition inspection tool for DoD inspectors',
       body: 'A C# / .NET WPF app that replaced paper inspections for QASAS personnel under 29 commands, with an MVVM messenger architecture and a SQLite schema so tablets work offline at remote sites.',
       tags: ['C#', 'WPF', 'SQLite', 'MVVM'] },
@@ -685,7 +692,7 @@ footer.band { padding-block: 1.5rem; font-size: 0.8rem; color: var(--muted); }
     r.metrics.forEach(function (x) { html += '<div class="metric"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; });
     html += '</div><ul>' + SUMMARY[r.id].map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>';
     var n = CARDS.filter(function (c) { return c.role === r.id; }).length;
-    if (n) html += '<button class="more" type="button" data-role="' + r.id + '">See ' + (n === 1 ? 'the project' : 'all ' + n + ' projects') + ' from ' + r.org + ' →</button>';
+    if (n) html += '<button class="more" type="button" data-role="' + r.id + '">See ' + (n === 1 ? 'the project' : n === 2 ? 'both projects' : 'all ' + n + ' projects') + ' from ' + r.org + ' →</button>';
     else if (r.id === 'spartan') html += '<a class="more" href="#projects">See the apps →</a>';
     roleCard.innerHTML = html + '</div>';
     var more = roleCard.querySelector('button.more');
