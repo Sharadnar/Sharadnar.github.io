@@ -167,6 +167,16 @@ h2 {
 .seg.next { flex: 0 0 72px; background: transparent; border: 2px dashed var(--wait); color: var(--wait); align-items: center; }
 .seg.next[aria-pressed="true"] { background: color-mix(in srgb, var(--hivis) 30%, var(--surface)); color: var(--ink); }
 .seg.next[aria-pressed="true"]::after { display: none; }
+.side { position: relative; height: 20px; margin: 6px 76px 0 0; }
+.side .pt {
+  position: absolute; top: 0; bottom: 0; min-width: 0; border: 0; border-radius: 4px; cursor: pointer;
+  padding: 0 0.5rem; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-family: var(--font-mono); font-size: 0.66rem; color: var(--ink);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ok) 22%, var(--surface)) 0 6px, color-mix(in srgb, var(--ok) 10%, var(--surface)) 6px 12px);
+}
+.side .pt:hover { background: color-mix(in srgb, var(--ok) 30%, var(--surface)); }
+.side .pt[aria-pressed="true"] { background: var(--ok); color: var(--surface); }
+.side .pt.clip { border-top-left-radius: 0; border-bottom-left-radius: 0; }
 .axis { position: relative; height: 1.6rem; margin-right: 76px; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
 .axis span { position: absolute; top: 0.35rem; transform: translateX(-50%); }
 .axis span::before { content: ""; position: absolute; left: 50%; top: -0.4rem; width: 1px; height: 0.3rem; background: var(--rule); }
@@ -195,6 +205,8 @@ h2 {
   .seg > * { position: relative; }
   .seg.next { flex: none; align-items: flex-start; }
   .axis { display: none; }
+  .side { height: auto; margin: 4px 0 0; display: flex; flex-direction: column; gap: 4px; }
+  .side .pt { position: static; width: auto !important; padding: 0.35rem 0.8rem; }
 }
 
 /* ---------- Work ---------- */
@@ -316,11 +328,12 @@ footer.band { padding-block: 1.5rem; font-size: 0.8rem; color: var(--muted); }
     <div class="inner">
       <div class="sec-head">
         <h2>Career</h2>
-        <p class="sec-note">Dec 2017 – Dec 2026 · 9 years · select a role</p>
+        <p class="sec-note">Dec 2017 – Dec 2026 · 9 years · thin bars are part-time · select a role</p>
       </div>
       <div class="career">
         <div class="tl">
           <div class="tl-bar" id="tl-bar" role="group" aria-label="Roles, sized by time in each"></div>
+          <div class="side" id="side" role="group" aria-label="Part-time roles"></div>
           <div class="axis" id="axis" aria-hidden="true"></div>
         </div>
         <div class="detail" id="detail" aria-live="polite"></div>
@@ -455,8 +468,8 @@ footer.band { padding-block: 1.5rem; font-size: 0.8rem; color: var(--muted); }
       <div class="sec-head"><h2>Side projects</h2><p class="sec-note">Built on my own time · code is private</p></div>
       <div class="cards">
         <article class="card"><div class="figure">27<small>PRs merged</small></div><h3>devflow: issue-to-PR pipeline for Claude Code</h3><p>A Claude Code plugin I built and use on all my projects. An Opus "PM" turns one GitHub issue into one pull request, hands the work to Haiku and Sonnet sub-agents, and runs it through fixed gates: plan critique, a test audit that proves new tests fail without the change, code review and docs. Small jobs merge behind a deterministic merge guard. Larger ones stop for my approval.</p><div class="tags"><span>Personal</span><span>Claude Code plugin</span><span>Bash</span><span>Python</span><span>GitHub Actions</span></div></article>
-        <article class="card"><div class="figure">2<small>R activities</small></div><h3>peRfectpRactice-R</h3><p>A speech therapy app for children working on the R sound. It has two activities: minimal pairs for R (hear a word, touch the matching picture), and a sustained, isolated R exercise that grades the child's R. It also tracks progress and awards trophies. I migrated it from Unity to Flutter, with CI for Android and iOS builds, signing checks and smoke tests.</p><div class="tags"><span>Commercial · unreleased</span><span>Flutter</span><span>Dart</span><span>iOS / Android</span><span>GitHub Actions</span></div></article>
-        <article class="card"><div class="figure">5<small>speech sounds</small></div><h3>Pairs Pack</h3><p>A minimal-pairs listening app spun off from peRfectpRactice-R, covering five speech sounds, R included. The app plays a word and the child touches the picture they heard. It plays audio only and never uses the microphone.</p><div class="tags"><span>Commercial · unreleased</span><span>Flutter</span><span>Dart</span></div></article>
+        <article class="card"><div class="figure">2<small>R activities</small></div><h3>peRfectpRactice-R</h3><p>A speech therapy app for children working on the R sound. It has two activities: minimal pairs for R (hear a word, touch the matching picture), and a sustained, isolated R exercise that grades the child's R. It also tracks progress and awards trophies. I migrated it from Unity to Flutter, with CI for Android and iOS builds, signing checks and smoke tests.</p><div class="tags"><span>Spartan Speech · unreleased</span><span>Flutter</span><span>Dart</span><span>iOS / Android</span><span>GitHub Actions</span></div></article>
+        <article class="card"><div class="figure">5<small>speech sounds</small></div><h3>Pairs Pack</h3><p>A minimal-pairs listening app spun off from peRfectpRactice-R, covering five speech sounds, R included. The app plays a word and the child touches the picture they heard. It plays audio only and never uses the microphone.</p><div class="tags"><span>Spartan Speech · unreleased</span><span>Flutter</span><span>Dart</span></div></article>
         <article class="card"><div class="figure">v0.4<small>beta</small></div><h3>SwapSet</h3><p>A workout tracker for A/B-week plans and progressive overload, with flexible plans, pick-one-of-N exercise slots and a rest timer. It runs on SQLite (Drift) with idempotent SQL migrations, and a test checks every schema change. Beta builds install beside the release app.</p><div class="tags"><span>Personal</span><span>Flutter</span><span>Drift / SQLite</span><span>Riverpod</span><span>CI</span></div></article>
         <article class="card"><div class="figure">1<small>Claude call a day</small></div><h3>Email assistant</h3><p>Daily Gmail triage. Local rules run first, then a single batched Claude prompt classifies the rest from their snippets. It archives, labels or trashes, then emails me a summary. Runs as a Vercel cron job with Neon Postgres, encrypted OAuth tokens and a CLI for rules and dry runs.</p><div class="tags"><span>Personal · prototype</span><span>TypeScript</span><span>Claude API</span><span>Gmail API</span><span>Vitest</span></div></article>
       </div>
@@ -508,7 +521,12 @@ footer.band { padding-block: 1.5rem; font-size: 0.8rem; color: var(--muted); }
       metrics: [['20', 'classified-lab systems'], ['20 h', 'saved per STIG cycle']] },
     { id: 'octave', org: 'Octave', orgNote: 'formerly Hexagon', role: 'Software Developer', start: [2021, 8], end: [2026, 12],
       dates: 'Aug 2021 – Dec 2026', note: 'SmartPlant Construction · VB.NET / WPF / WCF · Oracle + SQL Server · Scrum Master for a team of 7',
-      metrics: [['95%', 'unit test coverage'], ['48', 'solutions audited'], ['18', 'AI agents']] }
+      metrics: [['95%', 'unit test coverage'], ['48', 'solutions audited'], ['18', 'AI agents']] },
+    { id: 'spartan', org: 'Spartan Speech', role: 'Lead Software Developer', partTime: true,
+      dates: 'Jun 2016 – Nov 2022 · Dec 2025 – present', note: 'Part-time, alongside full-time roles · speech therapy apps for children',
+      stints: [{ start: [2016, 6], end: [2022, 11], label: 'Spartan Speech · developer · from Jun 2016' },
+               { start: [2025, 12], end: [2026, 12], label: 'Lead dev' }],
+      metrics: [['2', 'apps'], ['Unity → Flutter', 'migration']] }
   ];
 
   var CARDS = [
@@ -576,7 +594,22 @@ footer.band { padding-block: 1.5rem; font-size: 0.8rem; color: var(--muted); }
   var roleCard = document.getElementById('detail');
   var selectedRole = 'octave';
 
+  var side = document.getElementById('side');
   ROLES.forEach(function (r) {
+    if (r.partTime) {
+      r.stints.forEach(function (st) {
+        var a = Math.max(m(st.start), T0), z = Math.min(m(st.end), T1);
+        var p = document.createElement('button');
+        p.type = 'button'; p.className = 'pt' + (m(st.start) < T0 ? ' clip' : ''); p.dataset.id = r.id;
+        p.style.left = ((a - T0) / (T1 - T0) * 100).toFixed(2) + '%';
+        p.style.width = ((z - a) / (T1 - T0) * 100).toFixed(2) + '%';
+        p.textContent = (m(st.start) < T0 ? '‹ ' : '') + st.label;
+        p.title = r.org + ' (part-time), ' + r.dates;
+        p.addEventListener('click', function () { selectRole(r.id); });
+        side.appendChild(p);
+      });
+      return;
+    }
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'seg'; b.dataset.id = r.id;
     var months = m(r.end) - m(r.start);
@@ -616,11 +649,17 @@ footer.band { padding-block: 1.5rem; font-size: 0.8rem; color: var(--muted); }
     raytheon: [
       'C# / .NET WPF ammunition inspection tool used at 130+ DoD locations',
       'MVVM architecture and an offline SQLite schema for tablets at remote sites',
-      'Jenkins CI with Ranorex and Coverity, replacing ~40 hours of manual release testing']
+      'Jenkins CI with Ranorex and Coverity, replacing ~40 hours of manual release testing'],
+    spartan: [
+      '<b>Lead Software Developer, Dec 2025 – present:</b> I do all the engineering on the company’s speech therapy apps for children; the owner sets product direction',
+      'Migrated the flagship R-sound app, peRfectpRactice-R, from Unity to Flutter, with CI for Android and iOS builds, signing checks and smoke tests',
+      'Spun off Pairs Pack, a minimal-pairs listening app covering five speech sounds',
+      'Built a Python harness that scores the app’s speech-grading model against clinician-rated recordings',
+      '<b>Software Developer, Jun 2016 – Nov 2022:</b> worked with the lead developer on the original Unity app and helped bring it to the App Store']
   };
   function selectRole(id) {
     selectedRole = id;
-    bar.querySelectorAll('.seg').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.id === id)); });
+    document.querySelectorAll('#tl-bar .seg, #side .pt').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.id === id)); });
     if (id === 'next') {
       roleCard.innerHTML = '<div class="rc"><div class="rc-head"><h3>What’s next</h3><span class="role">Open to work</span></div>' +
         '<p style="margin:0.6rem 0 0">A software engineering role in Huntsville: defense programs, DevOps or developer tooling. Email and résumé are at the bottom of the page.</p></div>';
